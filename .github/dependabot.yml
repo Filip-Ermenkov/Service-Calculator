@@ -64,3 +64,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Postgres MAJORS are never a Dependabot bump. Local and CI must run the
+    # same major as production (TECHSPEC §10.1), and production is whatever
+    # Neon runs (18). Move all three together, deliberately, when the Neon
+    # project is upgraded: docker-compose.yml, ci.yml's `services:` image and
+    # infra/terraform's neon_pg_version. Minor/patch tags still flow.
+    ignore:
+      - dependency-name: 'postgres'
+        update-types: ['version-update:semver-major']

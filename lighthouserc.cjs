@@ -34,7 +34,8 @@ module.exports = {
       // seeds one published sample service (npm run seed:ci) before this step, so
       // the page — the live calculator + Download-PDF surface — renders with real
       // content instead of 404-ing on an empty DB. It brings the meta-description
-      // and legible-font-size hard gates onto that template as well.
+      // hard gate onto that template as well (legible font size is checked by
+      // tests/e2e/legibleFontSize.e2e.spec.ts since Lighthouse 13 dropped it).
       url: [
         'http://localhost:3000/en',
         'http://localhost:3000/en/projects',
@@ -103,10 +104,12 @@ module.exports = {
         //     empty). Deterministic pass/fail, so it's a hard gate.
         //   • font-size (legible-font-size) — no public text renders below 12px
         //     anymore (all sub-12px labels raised to 0.75rem in globals.css).
+        //     Lighthouse 13 REMOVED this audit with no replacement, so since
+        //     2026-12 the rule is enforced by tests/e2e/legibleFontSize.e2e.spec.ts
+        //     instead (stricter: any visible text under 12px fails, not 40% of it).
         // These are deterministic DOM audits (unlike noisy metric/category
         // scores), so gating them on `error` is safe, not a guessed threshold.
         'meta-description': ['error', { minScore: 1 }],
-        'font-size': ['error', { minScore: 1 }],
         // NB: Lighthouse 12 REMOVED the `tap-targets` audit from the SEO category
         // (asserting it here just raised a harmless "not a known audit" warning in
         // CI, so it is intentionally not asserted). Target size is still handled —
